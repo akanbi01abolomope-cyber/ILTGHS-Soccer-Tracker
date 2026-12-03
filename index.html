@@ -68,12 +68,13 @@ const FIREBASE_CONFIG={apiKey:"AIzaSyDmCyQhpbefrgAZP-TQyhQrlesovEVh92Q",authDoma
 const ADMIN_UID="Ezh7amnqcAaNHLgfk3ZfCtKepcu2";
 const TEAM_DOC_PATH="settings/teamTracker";
 let cloudAuth=null,cloudDb=null,cloudUnsubscribe=null,cloudReady=false,applyingCloud=false,cloudSaveTimer=null,editingId=null;
-let activeTeam="JV",teamStates={JV:freshState(),Varsity:freshState()};
+let activeTeam="JV",teamStates={};
 const categories=["effort","passing","firstTouch","dribbling","shooting","defending","positioning","communication","fitness"];
 const labels=["Effort","Passing","First touch","Dribbling","Shooting","Defending","Positioning","Communication","Fitness"];
 const seed={date:"",session:1,coach:"",rows:{}};
 const blankRow=()=>({attendance:"A",effort:"",passing:"",firstTouch:"",dribbling:"",shooting:"",defending:"",positioning:"",communication:"",fitness:"",strength:"",improve:"",notes:""});
 function freshState(){return {players:[],history:[],current:{...seed,rows:{}},gameDay:{opponent:"",date:"",half:"1st Half",clock:"",formation:"4-3-3",lineup:{},subLog:[]},uniforms:{}}}
+teamStates={JV:freshState(),Varsity:freshState()};
 let state=freshState();
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 document.getElementById("practiceDate").value=today();updateTeamMenu();
